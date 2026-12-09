@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-label="Electrical Engineering circuit illustration">
+  <rect width="1200" height="500" fill="#0b1b3a"/>
+  <rect x="40" y="40" width="1120" height="420" rx="24" fill="#14264f"/>
+  <g stroke="#f2c14e" stroke-width="6" fill="none" stroke-linecap="round">
+    <path d="M120 250 H380 L430 180 H620"/>
+    <path d="M120 320 H520 L570 390 H820"/>
+    <path d="M820 120 V250 H1020"/>
+  </g>
+  <g fill="#7fd1ff">
+    <circle cx="120" cy="250" r="14"/><circle cx="620" cy="180" r="14"/>
+    <circle cx="820" cy="390" r="14"/><circle cx="1020" cy="250" r="14"/>
+    <circle cx="820" cy="120" r="14"/>
+  </g>
+  <g fill="#ffffff" font-family="Arial, sans-serif" text-anchor="middle">
+    <text x="600" y="235" font-size="44" font-weight="bold">Electrical Engineering Society</text>
+    <text x="600" y="285" font-size="24" fill="#cfe6ff">Circuits  •  Code  •  Innovation</text>
+  </g>
+</svg>
