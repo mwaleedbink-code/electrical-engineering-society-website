@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (welcome) {
     var hour = new Date().getHours();
     var greeting = hour < 12 ? "Good morning" : (hour < 18 ? "Good afternoon" : "Good evening");
-    welcome.textContent = greeting + " — welcome to the Electrical Engineering Society website.";
+    welcome.textContent = greeting + ", welcome to the Electrical Engineering Society website.";
   }
 
   // Form validation + confirmation
@@ -52,7 +52,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     if (!valid) { return; }
 
-    success.textContent = "Thank you, " + name.value.trim() + "! Your form has been received (demo only — no data was sent or stored). We would contact you at " + email.value.trim() + ".";
+    success.textContent = "Thank you, " + name.value.trim() + "! Your form has been received (demo only, no data was sent or stored). We would contact you at " + email.value.trim() + ".";
     success.classList.remove("hidden");
     form.reset();
   });
