@@ -1,0 +1,51 @@
+/* Electrical Engineering Society - one external stylesheet for all pages.
+   Note: the About page additionally loads a framework stylesheet locally in
+   that page only, as allowed by the project brief. All other pages use
+   only this file for styling. */
+:root{
+  --navy:#0b1b3a; --navy2:#14264f; --blue:#1f6feb; --light:#eaf3ff;
+  --gold:#f2c14e; --text:#1c2430; --muted:#5b6b82; --card:#ffffff;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--text);background:#f6f9ff;line-height:1.6}
+header.site-header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:1rem}
+.header-inner,main,.footer-inner{max-width:1080px;margin:0 auto;padding:0 1rem}
+.brand{font-size:1.35rem;font-weight:bold}
+.brand span{color:var(--gold)}
+.tagline{color:#cfe6ff;margin:.2rem 0 1rem}
+nav.main-nav{display:flex;flex-wrap:wrap;gap:.5rem}
+nav.main-nav a{color:#fff;text-decoration:none;padding:.55rem .9rem;border:1px solid rgba(255,255,255,.35);border-radius:999px}
+nav.main-nav a:hover,nav.main-nav a.active{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.nav-toggle{display:none;background:var(--gold);color:var(--navy);border:0;border-radius:8px;padding:.55rem .9rem;font-weight:bold;cursor:pointer}
+main{padding:2rem 1rem 3rem}
+h1{color:var(--navy);line-height:1.2}
+h2{color:var(--navy2)}
+.hero-img{width:100%;height:auto;border-radius:16px;display:block}
+.card{background:var(--card);border:1px solid #dbe7f5;border-radius:14px;padding:1.25rem;margin:1rem 0;box-shadow:0 4px 18px rgba(11,27,58,.06)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+table{width:100%;border-collapse:collapse;background:#fff;margin:1rem 0}
+caption{font-weight:bold;text-align:left;padding:.6rem 0;color:var(--navy)}
+th,td{border:1px solid #cfdded;padding:.7rem;text-align:left}
+thead th{background:var(--navy);color:#fff}
+tbody tr:nth-child(even){background:var(--light)}
+form{background:#fff;border:1px solid #dbe7f5;border-radius:14px;padding:1.25rem}
+label{font-weight:bold;display:block;margin-top:1rem}
+input,select,textarea{width:100%;padding:.65rem;margin-top:.35rem;border:1px solid #aebfd4;border-radius:8px;font:inherit}
+fieldset{margin-top:1rem;border:1px solid #aebfd4;border-radius:8px}
+fieldset label{font-weight:normal;display:inline-block;margin:.4rem 1rem .4rem .3rem}
+fieldset input{width:auto}
+button[type="submit"]{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:.75rem 1.4rem;font:inherit;font-weight:bold;cursor:pointer;margin-top:1.25rem}
+button[type="submit"]:hover{background:var(--navy)}
+.error{color:#b00020;font-size:.92rem;min-height:1.2em}
+.success{background:#e7f7ec;border:1px solid #2e7d32;color:#14532d;border-radius:10px;padding:1rem;margin-top:1rem}
+.hidden{display:none}
+footer{background:var(--navy);color:#dbeafe;padding:1.5rem 0;margin-top:2rem}
+footer a{color:var(--gold)}
+@media (max-width:700px){
+  .grid{grid-template-columns:1fr}
+  .nav-toggle{display:block;margin-bottom:.6rem}
+  nav.main-nav{display:none;flex-direction:column}
+  nav.main-nav.open{display:flex}
+  nav.main-nav a{text-align:center}
+  table{font-size:.9rem;display:block;overflow-x:auto;white-space:nowrap}
+}
