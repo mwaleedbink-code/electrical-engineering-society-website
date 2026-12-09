@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | Electrical Engineering Society</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">Electrical Engineering <span>Society</span></div>
+      <p class="tagline">Circuits • Code • Innovation — a student society website</p>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation">Menu</button>
+      <nav class="main-nav">
+        <a href="index.html" class="active">Home</a>
+        <a href="pages/table.html">Events Table</a>
+        <a href="pages/form.html">Join / Contact Form</a>
+        <a href="pages/about.html">About Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Welcome to the Electrical Engineering Society</h1>
+    <p id="dynamic-welcome"></p>
+    <img class="hero-img" src="images/society-hero.svg" alt="Illustration of an electrical circuit for the Electrical Engineering Society">
+    <section class="card">
+      <h2>Introduction</h2>
+      <p>The Electrical Engineering Society is a student-led society for Electrical and Computer Engineering students. We organise hands-on workshops, talks by engineers, project exhibitions and study sessions that connect classroom theory — circuits, electronics, programming and ICT — with real practice. This website introduces our society, lists our upcoming events, and lets students join or contact us through a simple form. It was built with HTML, CSS and basic JavaScript for our Applications of ICT semester project (CE-109401, Fall 2026).</p>
+    </section>
+
+    <section class="card">
+      <h2>Our Group Members</h2>
+      
+      <ul>
+        <li><strong>Waleed Bin Khalid (Group Leader)</strong> — Registration No.: 261401009</li>
+        <li><strong>Muhammad Suleman</strong> — Registration No.: 261401008</li>
+        <li><strong>Waseem Khan</strong> — Registration No.: 261401012</li>
+      </ul>
+    </section>
+
+    <section class="grid">
+      <article class="card"><h2>Workshops</h2><p>Arduino, PCB design and circuit-building sessions for beginners and advanced students.</p></article>
+      <article class="card"><h2>Events</h2><p>See our semester schedule on the <a href="pages/table.html">Events Table page</a>.</p></article>
+      <article class="card"><h2>Join Us</h2><p>Interested in joining? Fill in the <a href="pages/form.html">Join / Contact Form</a>.</p></article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <p>&copy; <span id="current-year"></span> Electrical Engineering Society. ICT Semester Project — CE-109401.</p>
+    </div>
+  </footer>
+  <script src="js/script.js"></script>
+</body>
+</html>
