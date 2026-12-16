@@ -50,3 +50,4 @@ footer a{color:var(--gold)}
   table{font-size:.9rem;display:block;overflow-x:auto;white-space:nowrap}
 }
 tbody tr:hover{background:#d9e9ff}
+tfoot td{font-weight:bold;background:var(--light)}
