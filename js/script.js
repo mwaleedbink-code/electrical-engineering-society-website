@@ -41,7 +41,7 @@ document.addEventListener("DOMContentLoaded", function () {
     success.classList.add("hidden"); success.textContent = "";
 
     if (!name.value.trim() || name.value.trim().length < 3) {
-        nameError.textContent = "Full name is required. Please write your complete name (at least 3 characters)."; valid = false;
+        nameError.textContent = "Full name is required. Please write your complete name (Waseem Khan)."; valid = false;
     }
     var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailPattern.test(email.value.trim())) {
