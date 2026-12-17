@@ -1,22 +1,27 @@
 // Electrical Engineering Society - script.js
-// Features: (1) mobile navigation toggle, (2) dynamic footer year,
-// (3) dynamic welcome greeting, (4) scroll reveal animations,
-// (5) animated stat counters, (6) sticky header shadow + back to top,
-// (7) form validation + confirmation message (no backend / no data stored).
+// Features: mobile navigation, dynamic footer year and greeting, scroll
+// reveal, sticky header, category filters, event preselection, and demo
+// form validation. The form has no backend and stores no data.
 
 document.addEventListener("DOMContentLoaded", function () {
-  // Dynamic content: current year in every page footer
   var yearEl = document.getElementById("current-year");
   if (yearEl) { yearEl.textContent = new Date().getFullYear(); }
 
-  // Dynamic content: mobile navigation toggle
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.querySelector(".main-nav");
   if (toggle && nav) {
-    toggle.addEventListener("click", function () { nav.classList.toggle("open"); });
+    toggle.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    nav.addEventListener("click", function (event) {
+      if (event.target.tagName === "A") {
+        nav.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      }
+    });
   }
 
-  // Dynamic welcome message on the home page (if the element exists)
   var welcome = document.getElementById("dynamic-welcome");
   if (welcome) {
     var hour = new Date().getHours();
@@ -24,13 +29,12 @@ document.addEventListener("DOMContentLoaded", function () {
     welcome.textContent = greeting + ", welcome to the Electrical Engineering Society website.";
   }
 
-  // Sticky header shadow once the page is scrolled
   var header = document.querySelector(".site-header");
   var backToTop = document.createElement("button");
   backToTop.id = "back-to-top";
   backToTop.type = "button";
   backToTop.setAttribute("aria-label", "Back to top");
-  backToTop.textContent = "↑";
+  backToTop.textContent = "\u2191";
   document.body.appendChild(backToTop);
   backToTop.addEventListener("click", function () {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -41,23 +45,7 @@ document.addEventListener("DOMContentLoaded", function () {
     backToTop.classList.toggle("show", y > 500);
   }, { passive: true });
 
-  // Animated stat counters: count up when they scroll into view
-  function animateCount(el) {
-    var target = parseInt(el.getAttribute("data-count"), 10) || 0;
-    var duration = 1100;
-    var start = null;
-    function step(timestamp) {
-      if (!start) { start = timestamp; }
-      var progress = Math.min((timestamp - start) / duration, 1);
-      el.textContent = Math.round(target * progress);
-      if (progress < 1) { window.requestAnimationFrame(step); }
-    }
-    window.requestAnimationFrame(step);
-  }
-
-  // Scroll reveal: fade elements in as they enter the viewport
   var revealEls = document.querySelectorAll(".reveal");
-  var counters = document.querySelectorAll(".stat-num[data-count]");
   if ("IntersectionObserver" in window) {
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -66,56 +54,108 @@ document.addEventListener("DOMContentLoaded", function () {
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.1 });
     revealEls.forEach(function (el) { observer.observe(el); });
-
-    var counterObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          animateCount(entry.target);
-          counterObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.4 });
-    counters.forEach(function (el) { counterObserver.observe(el); });
   } else {
-    // Fallback for very old browsers: show everything immediately
     revealEls.forEach(function (el) { el.classList.add("visible"); });
-    counters.forEach(function (el) { el.textContent = el.getAttribute("data-count"); });
   }
 
-  // Form validation + confirmation
+  // Category filters used on Events and Projects pages.
+  document.querySelectorAll("[data-filter-group]").forEach(function (group) {
+    var buttons = group.querySelectorAll("[data-filter]");
+    var targetName = group.getAttribute("data-filter-group");
+    var items = document.querySelectorAll("[data-filter-item=\"" + targetName + "\"]");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (btn) {
+          btn.classList.remove("active");
+          btn.setAttribute("aria-pressed", "false");
+        });
+        button.classList.add("active");
+        button.setAttribute("aria-pressed", "true");
+        var filter = button.getAttribute("data-filter");
+        items.forEach(function (item) {
+          var categories = (item.getAttribute("data-category") || "").split(" ");
+          var show = filter === "all" || categories.indexOf(filter) !== -1;
+          item.classList.toggle("is-hidden", !show);
+        });
+      });
+    });
+  });
+
+  // Demo join/contact form validation.
   var form = document.getElementById("join-form");
   if (!form) { return; }
+
+  // Register Interest links can preselect an event through ?event=Name.
+  var params = new URLSearchParams(window.location.search);
+  var selectedEvent = params.get("event");
+  var message = document.getElementById("message");
+  var interest = document.getElementById("interest");
+  if (selectedEvent && message && !message.value) {
+    message.value = "I am interested in: " + selectedEvent;
+  }
+  if (selectedEvent && interest) {
+    var lower = selectedEvent.toLowerCase();
+    if (lower.indexOf("arduino") !== -1) { interest.value = "arduino"; }
+    else if (lower.indexOf("pcb") !== -1) { interest.value = "pcb-design"; }
+    else if (lower.indexOf("circuit") !== -1) { interest.value = "electronics"; }
+  }
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     var name = document.getElementById("fullName");
     var email = document.getElementById("email");
-    var interest = document.getElementById("interest");
+    var phone = document.getElementById("phone");
     var nameError = document.getElementById("name-error");
     var emailError = document.getElementById("email-error");
+    var phoneError = document.getElementById("phone-error");
     var interestError = document.getElementById("interest-error");
     var success = document.getElementById("form-success");
+    var submit = form.querySelector("button[type=\"submit\"]");
     var valid = true;
+    var firstInvalid = null;
 
-    nameError.textContent = ""; emailError.textContent = ""; interestError.textContent = "";
-    success.classList.add("hidden"); success.textContent = "";
+    [nameError, emailError, phoneError, interestError].forEach(function (el) {
+      if (el) { el.textContent = ""; }
+    });
+    success.classList.add("hidden");
+    success.textContent = "";
 
     if (!name.value.trim() || name.value.trim().length < 3) {
-      nameError.textContent = "Please enter your full name (at least 3 characters)."; valid = false;
+      nameError.textContent = "Please enter your full name (at least 3 characters).";
+      valid = false; firstInvalid = name;
     }
     var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailPattern.test(email.value.trim())) {
-      emailError.textContent = "Please enter a valid email address, e.g. name@example.com."; valid = false;
+      emailError.textContent = "Please enter a valid email address, e.g. name@example.com.";
+      valid = false; firstInvalid = firstInvalid || email;
+    }
+    if (phone && phone.value.trim()) {
+      var digits = phone.value.replace(/\D/g, "");
+      if (digits.length < 10 || digits.length > 15) {
+        phoneError.textContent = "Please enter a valid phone number, or leave this field empty.";
+        valid = false; firstInvalid = firstInvalid || phone;
+      }
     }
     if (!interest.value) {
-      interestError.textContent = "Please choose an area of interest."; valid = false;
+      interestError.textContent = "Please choose an area of interest.";
+      valid = false; firstInvalid = firstInvalid || interest;
     }
-    if (!valid) { return; }
+    if (!valid) {
+      if (firstInvalid) { firstInvalid.focus(); }
+      return;
+    }
 
-    success.textContent = "Thank you, " + name.value.trim() + "! Your form has been received (demo only, no data was sent or stored). We would contact you at " + email.value.trim() + ".";
-    success.classList.remove("hidden");
-    form.reset();
+    var originalText = submit.textContent;
+    submit.disabled = true;
+    submit.textContent = "Checking your details...";
+    window.setTimeout(function () {
+      success.textContent = "Thank you, " + name.value.trim() + ". Your details passed validation. This is a demo form only, so nothing was sent or stored. A real backend endpoint is required for actual submissions.";
+      success.classList.remove("hidden");
+      submit.disabled = false;
+      submit.textContent = originalText;
+      form.reset();
+    }, 650);
   });
 });
