@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-label="Illustration of engineering students collaborating in a laboratory">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#030B18"/><stop offset=".55" stop-color="#07162B"/><stop offset="1" stop-color="#06366e"/></linearGradient>
+<linearGradient id="glow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#008CFF"/><stop offset="1" stop-color="#00C8FF"/></linearGradient>
+<filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="760" fill="url(#bg)"/>
+<g stroke="rgba(0,140,255,.16)"><path d="M0 120H1200M0 280H1200M0 440H1200M0 600H1200M160 0V760M380 0V760M620 0V760M860 0V760M1060 0V760"/></g>
+
+<g filter="url(#soft)"><rect x="90" y="100" width="1020" height="560" rx="42" fill="rgba(4,32,64,.82)" stroke="#008CFF" stroke-width="3"/></g>
+<rect x="150" y="470" width="900" height="42" rx="16" fill="#008CFF" opacity=".8"/>
+<g stroke="#00C8FF" stroke-width="7" fill="none" stroke-linecap="round"><path d="M210 470 V360 H430 L500 430 H760 L830 360 H990"/><path d="M300 470 L390 390 H650 L730 470"/></g>
+<g>
+<circle cx="330" cy="250" r="58" fill="#00C8FF"/><path d="M240 470c8-95 48-140 90-140s82 45 90 140z" fill="#0b4f96"/>
+<circle cx="600" cy="225" r="64" fill="#8DFF35"/><path d="M500 470c10-105 55-155 100-155s90 50 100 155z" fill="#0077d9"/>
+<circle cx="870" cy="250" r="58" fill="#7fe3ff"/><path d="M780 470c8-95 48-140 90-140s82 45 90 140z" fill="#0b4f96"/>
+</g>
+<rect x="470" y="390" width="260" height="82" rx="16" fill="#030B18" stroke="#00C8FF" stroke-width="4"/>
+<text x="600" y="442" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="30" font-weight="800" fill="#fff">LAB TEAMWORK</text>
+<text x="600" y="590" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="28" fill="#A9B9CC">Students collaborating on engineering projects</text>
+</svg>
