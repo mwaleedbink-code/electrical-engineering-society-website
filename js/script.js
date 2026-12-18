@@ -47,6 +47,13 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!emailPattern.test(email.value.trim())) {
       emailError.textContent = "Please enter a valid email address, e.g. name@example.com."; valid = false;
     }
+    var phone = document.getElementById("phone");
+var phoneError = document.getElementById("phone-error");
+phoneError.textContent = "";
+if (phone.value.trim() && !/^[0-9+\- ]{10,15}$/.test(phone.value.trim())) {
+  phoneError.textContent = "Please enter a valid phone number, e.g. 03xx-xxxxxxx.
+"; valid = false;
+}
     if (!interest.value) {
       interestError.textContent = "Please choose an area of interest."; valid = false;
     }
