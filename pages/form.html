@@ -4,75 +4,143 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Join / Contact Form | Electrical Engineering Society</title>
+  <meta name="description" content="Demo join and contact form for the Electrical Engineering Society with JavaScript validation.">
+  <meta property="og:title" content="Join / Contact Form | Electrical Engineering Society">
+  <meta property="og:description" content="Demo join and contact form for the Electrical Engineering Society with JavaScript validation.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="../images/pcb-hero.svg">
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header">
     <div class="header-inner">
-      <div class="brand">Electrical Engineering <span>Society</span></div>
-      <p class="tagline">Circuits • Code • Innovation, a student society website</p>
-      <button class="nav-toggle" type="button" aria-label="Toggle navigation">Menu</button>
-      <nav class="main-nav">
+      <a class="brand" href="../index.html" aria-label="Electrical Engineering Society home">
+        <span class="logo-mark" aria-hidden="true">EE</span>
+        <span class="brand-text"><strong>Electrical Engineering</strong><span>Society</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span><span></span></button>
+      <nav class="main-nav" id="main-navigation" aria-label="Main navigation">
         <a href="../index.html">Home</a>
-        <a href="table.html">Events Table</a>
-        <a href="form.html" class="active">Join / Contact Form</a>
-        <a href="about.html">About Us</a>
+        <a href="about.html">About</a>
+        <a href="table.html">Events</a>
+        <a href="projects.html">Projects</a>
+        <a href="join.html" class="active" aria-current="page">Join Us</a>
       </nav>
+      <a class="btn btn-primary btn-small header-cta" href="join.html">Join the Society</a>
     </div>
   </header>
 
-  <main>
-    <h1>Join the Society / Contact Us</h1>
-    <p>Fill in this form to show your interest in joining the society or attending a workshop. This is a demo form: JavaScript validates your entries and shows a confirmation message. No data is sent to a server or stored.</p>
+  <main id="main-content">
+    <section class="page-hero" aria-labelledby="form-heading">
+      <span class="badge-live">Join and contact</span>
+      <h1 id="form-heading">Join the Society / <span class="grad">Contact Us</span></h1>
+      <p class="lead">Fill in this form to show your interest in joining the society or attending a workshop.</p>
+    </section>
 
-    <form id="join-form" novalidate>
-      <label for="fullName">Full Name *</label>
-      <input type="text" id="fullName" name="fullName" placeholder="e.g. Waseem Khan" required>
-      <p class="error" id="name-error"></p>
+    <div class="form-layout">
+      <aside class="card reveal" aria-labelledby="why-join-heading">
+        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></div>
+        <h2 id="why-join-heading">Why Join?</h2>
+        <ul class="check-list">
+          <li>Hands-on workshops at member prices</li>
+          <li>Arduino, PCB design and circuit sessions</li>
+          <li>Guest talks by working engineers</li>
+          <li>Project exhibition visits and study sessions</li>
+          <li>Certificates where officially offered</li>
+        </ul>
+        <p>Questions first? See the <a href="table.html">Events page</a> for the archived schedule and fees, read <a href="about.html">About Us</a>, or email <a href="mailto:mwaleedbink@gmail.com">mwaleedbink@gmail.com</a>.</p>
+        <p>Office: Department of Electrical Engineering, IST</p>
+      </aside>
 
-      <label for="email">Email Address *</label>
-            <input type="email" id="email" name="email" placeholder="e.g. waseemkhan23435343@gmail.com" autocomplete="email" required>
-      <p class="error" id="email-error"></p>
+      <form id="join-form" novalidate class="reveal" aria-describedby="form-note">
+        <p id="form-note">Fields marked with * are required.</p>
+        <label for="fullName">Full Name *</label>
+        <input type="text" id="fullName" name="fullName" placeholder="e.g. Ali Khan" autocomplete="name" required aria-describedby="name-error">
+        <p class="error" id="name-error" role="alert"></p>
 
-      <label for="phone">Phone Number (optional)</label>
-      <input type="tel" id="phone" name="phone" placeholder="e.g. 03xx-xxxxxxx">
-      <p class="error" id="phone-error"></p>
-      <label for="interest">Area of Interest *</label>
-      <select id="interest" name="interest" required>
-        <option value="">-- Please choose --</option>
-        <option value="circuits">Circuit Design</option>
-        <option value="arduino">Arduino &amp; Embedded Systems</option>
-        <option value="power">Power Engineering</option>
-        <option value="programming">Programming &amp; ICT</option>
-        <option value="events">Events &amp; Management</option>
-      </select>
-      <p class="error" id="interest-error"></p>
+        <label for="email">Email Address *</label>
+        <input type="email" id="email" name="email" placeholder="e.g. name@example.com" autocomplete="email" required aria-describedby="email-error">
+        <p class="error" id="email-error" role="alert"></p>
 
-      <fieldset>
-        <legend>Year of Study</legend>
-        <input type="radio" id="y1" name="year" value="1" checked><label for="y1">1st Year</label>
-        <input type="radio" id="y2" name="year" value="2"><label for="y2">2nd Year</label>
-        <input type="radio" id="y3" name="year" value="3"><label for="y3">3rd Year</label>
-        <input type="radio" id="y4" name="year" value="4"><label for="y4">4th Year</label>
-      </fieldset>
+        <label for="phone">Phone Number (optional)</label>
+        <input type="tel" id="phone" name="phone" placeholder="e.g. 03xx-xxxxxxx" autocomplete="tel" aria-describedby="phone-error">
+        <p class="error" id="phone-error" role="alert"></p>
 
-      <fieldset>
-        <legend>I am interested in (tick all that apply)</legend>
-        <input type="checkbox" id="c1" name="topics" value="workshops"><label for="c1">Workshops</label>
-        <input type="checkbox" id="c2" name="topics" value="talks"><label for="c2">Guest Talks</label>
-        <input type="checkbox" id="c3" name="topics" value="competitions"><label for="c3">Competitions</label>
-      </fieldset>
+        <label for="interest">Area of Interest *</label>
+        <select id="interest" name="interest" required aria-describedby="interest-error">
+          <option value="">-- Please choose --</option>
+          <option value="electrical-engineering">Electrical Engineering</option>
+          <option value="electronics">Electronics</option>
+          <option value="embedded-systems">Embedded Systems</option>
+          <option value="arduino">Arduino</option>
+          <option value="pcb-design">PCB Design</option>
+          <option value="programming-ict">Programming &amp; ICT</option>
+          <option value="other">Other</option>
+        </select>
+        <p class="error" id="interest-error" role="alert"></p>
 
-      <label for="message">Message (optional)</label>
-      <textarea id="message" name="message" rows="4" maxlength="300" placeholder="Any q
-uestion or comment for the society (max 300 characters)..."></textarea>
+        <fieldset>
+          <legend>Year of Study</legend>
+          <label class="choice" for="y1"><input type="radio" id="y1" name="year" value="1" checked> 1st Year</label>
+          <label class="choice" for="y2"><input type="radio" id="y2" name="year" value="2"> 2nd Year</label>
+          <label class="choice" for="y3"><input type="radio" id="y3" name="year" value="3"> 3rd Year</label>
+          <label class="choice" for="y4"><input type="radio" id="y4" name="year" value="4"> 4th Year</label>
+        </fieldset>
 
-      <button type="submit">Submit Form</button>
-      <div id="form-success" class="success hidden" role="status"></div>
-    </form>
+        <fieldset>
+          <legend>Interested Activities (tick all that apply)</legend>
+          <label class="choice" for="c1"><input type="checkbox" id="c1" name="topics" value="workshops"> Workshops</label>
+          <label class="choice" for="c2"><input type="checkbox" id="c2" name="topics" value="talks"> Guest Talks</label>
+          <label class="choice" for="c3"><input type="checkbox" id="c3" name="topics" value="competitions"> Competitions</label>
+          <label class="choice" for="c4"><input type="checkbox" id="c4" name="topics" value="exhibitions"> Project Exhibitions</label>
+          <label class="choice" for="c5"><input type="checkbox" id="c5" name="topics" value="study-sessions"> Study Sessions</label>
+        </fieldset>
+
+        <label for="message">Message (optional)</label>
+        <textarea id="message" name="message" rows="4" placeholder="Any question or comment for the society (max 300 characters)..." maxlength="300"></textarea>
+
+        <button type="submit">Submit Form</button>
+        <div id="form-success" class="success hidden" role="status" aria-live="polite"></div>
+      </form>
+    </div>
   </main>
-
-  <footer><div class="footer-inner"><p>&copy; <span id="current-year"></span> Electrical Engineering Society. ICT Semester Project, CE-109401.</p></div></footer>
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <a class="brand" href="../index.html" aria-label="Electrical Engineering Society home">
+          <span class="logo-mark" aria-hidden="true">EE</span>
+          <span class="brand-text"><strong>Electrical Engineering</strong><span>Society</span></span>
+        </a>
+        <p>A student-led community for Electrical and Computer Engineering students who learn by building circuits, embedded systems and software.</p>
+        <p class="footer-tagline">INNOVATE • LEARN • GROW</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="table.html">Events</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="join.html">Join Us</a></li>
+          <li><a href="form.html">Join / Contact Form</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h3>Contact</h3>
+        <ul class="footer-links">
+          <li>Email: <a href="mailto:mwaleedbink@gmail.com">mwaleedbink@gmail.com</a></li>
+          <li>Office: Department of Electrical Engineering, IST</li>
+          <li><a href="form.html">Send a message through the form</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="current-year"></span> Electrical Engineering Society. ICT Semester Project, CE-109401.</span>
+      <span>Circuits • Code • Innovation</span>
+    </div>
+  </footer>
   <script src="../js/script.js"></script>
 </body>
 </html>
