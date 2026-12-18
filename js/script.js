@@ -59,7 +59,9 @@ if (phone.value.trim() && !/^[0-9+\- ]{10,15}$/.test(phone.value.trim())) {
     }
     if (!valid) { return; }
 
-    success.textContent = "Thank you, " + name.value.trim() + "! Your form has been received (demo only, no data was sent or stored). We would contact you at " + email.value.trim() + ".";
+    success.textContent = "Thank you, " + name.value.trim() + "! Your form has been r
+eceived successfully (demo only, no data was sent or stored). The society team wo
+uld contact you at " + email.value.trim() + " with the next steps.";
     success.classList.remove("hidden");
     form.reset();
   });
