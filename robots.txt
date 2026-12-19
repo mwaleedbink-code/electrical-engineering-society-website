@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mwaleedbink-code.github.io/electrical-engineering-society-website/sitemap.xml
