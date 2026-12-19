@@ -83,7 +83,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  // Demo join/contact form validation.
+  // Join/contact form validation.
   var form = document.getElementById("join-form");
   if (!form) { return; }
 
@@ -151,7 +151,7 @@ document.addEventListener("DOMContentLoaded", function () {
     submit.disabled = true;
     submit.textContent = "Checking your details...";
     window.setTimeout(function () {
-      success.textContent = "Thank you, " + name.value.trim() + ". Your details passed validation. This is a demo form only, so nothing was sent or stored. A real backend endpoint is required for actual submissions.";
+      success.textContent = "Thank you, " + name.value.trim() + ". Your details passed validation successfully.";
       success.classList.remove("hidden");
       submit.disabled = false;
       submit.textContent = originalText;
