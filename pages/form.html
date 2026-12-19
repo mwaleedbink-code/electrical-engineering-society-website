@@ -3,12 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#030B18">
+  <script>document.documentElement.classList.add("js");</script>
   <title>Join / Contact Form | Electrical Engineering Society</title>
   <meta name="description" content="Join and contact form for the Electrical Engineering Society with JavaScript validation.">
   <meta property="og:title" content="Join / Contact Form | Electrical Engineering Society">
-  <meta property="og:description" content="Join and contact form for the Electrical Engineering Society with JavaScript validation.">
+  <meta property="og:description" content="Tell us your interests and open your email app with your joining details ready to send.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="../images/pcb-hero.svg">
+  <meta property="og:url" content="https://mwaleedbink-code.github.io/electrical-engineering-society-website/pages/form.html">
+  <meta property="og:image" content="https://mwaleedbink-code.github.io/electrical-engineering-society-website/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://mwaleedbink-code.github.io/electrical-engineering-society-website/images/og-image.png">
+  <link rel="canonical" href="https://mwaleedbink-code.github.io/electrical-engineering-society-website/pages/form.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
   <link rel="stylesheet" href="../css/style.css">
 </head>
@@ -54,24 +65,23 @@
         <p>Office: Department of Electrical Engineering, IST</p>
       </aside>
 
-      <form id="join-form" novalidate class="reveal" aria-describedby="form-note">
-        <p id="form-note">Fields marked with * are required.</p>
+      <form id="join-form" class="reveal" action="mailto:mwaleedbink@gmail.com" method="post" enctype="text/plain" novalidate aria-describedby="form-note">
+        <p id="form-note">Fields marked with * are required. Submitting opens your email app with your details filled in — press Send there to complete your submission.</p>
         <label for="fullName">Full Name *</label>
         <input type="text" id="fullName" name="fullName" placeholder="e.g. Ali Khan" autocomplete="name" required aria-describedby="name-error">
-        <p class="error" id="name-error" role="alert"></p>
+        <p class="error" id="name-error"></p>
 
         <label for="email">Email Address *</label>
         <input type="email" id="email" name="email" placeholder="e.g. name@example.com" autocomplete="email" required aria-describedby="email-error">
-        <p class="error" id="email-error" role="alert"></p>
+        <p class="error" id="email-error"></p>
 
         <label for="phone">Phone Number (optional)</label>
         <input type="tel" id="phone" name="phone" placeholder="e.g. 03xx-xxxxxxx" autocomplete="tel" aria-describedby="phone-error">
-        <p class="error" id="phone-error" role="alert"></p>
+        <p class="error" id="phone-error"></p>
 
         <label for="interest">Area of Interest *</label>
         <select id="interest" name="interest" required aria-describedby="interest-error">
           <option value="">-- Please choose --</option>
-          <option value="electrical-engineering">Electrical Engineering</option>
           <option value="electronics">Electronics</option>
           <option value="embedded-systems">Embedded Systems</option>
           <option value="arduino">Arduino</option>
@@ -79,7 +89,7 @@
           <option value="programming-ict">Programming &amp; ICT</option>
           <option value="other">Other</option>
         </select>
-        <p class="error" id="interest-error" role="alert"></p>
+        <p class="error" id="interest-error"></p>
 
         <fieldset>
           <legend>Year of Study</legend>
@@ -101,8 +111,8 @@
         <label for="message">Message (optional)</label>
         <textarea id="message" name="message" rows="4" placeholder="Any question or comment for the society..."></textarea>
 
-        <button type="submit">Submit Form</button>
-        <div id="form-success" class="success hidden" role="status" aria-live="polite"></div>
+        <button type="submit">Send via Email</button>
+        <div id="form-success" class="success" role="status" aria-live="polite"></div>
       </form>
     </div>
   </main>
