@@ -1,7 +1,9 @@
 // Electrical Engineering Society - script.js
-// Features: mobile navigation, dynamic footer year and greeting, scroll
-// reveal, sticky header, category filters, event preselection, and demo
-// form validation. The form has no backend and stores no data.
+// Mobile navigation, dynamic footer year and greeting, scroll reveal,
+// sticky header, category filters with result announcements, event
+// preselection, and join/contact form validation. The form has no
+// backend: on submit it opens the visitor's email app with the entered
+// details prefilled, addressed to the society email.
 
 document.addEventListener("DOMContentLoaded", function () {
   var yearEl = document.getElementById("current-year");
@@ -10,14 +12,25 @@ document.addEventListener("DOMContentLoaded", function () {
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.querySelector(".main-nav");
   if (toggle && nav) {
+    var closeNav = function (returnFocus) {
+      nav.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+      if (returnFocus) { toggle.focus(); }
+    };
     toggle.addEventListener("click", function () {
       var open = nav.classList.toggle("open");
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) {
+        var firstLink = nav.querySelector("a");
+        if (firstLink) { firstLink.focus(); }
+      }
     });
     nav.addEventListener("click", function (event) {
-      if (event.target.tagName === "A") {
-        nav.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
+      if (event.target.tagName === "A") { closeNav(false); }
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && nav.classList.contains("open")) {
+        closeNav(true);
       }
     });
   }
@@ -65,6 +78,8 @@ document.addEventListener("DOMContentLoaded", function () {
     var buttons = group.querySelectorAll("[data-filter]");
     var targetName = group.getAttribute("data-filter-group");
     var items = document.querySelectorAll("[data-filter-item=\"" + targetName + "\"]");
+    var status = document.querySelector("[data-filter-status=\"" + targetName + "\"]");
+    var noun = targetName === "events" ? "events" : "project categories";
     buttons.forEach(function (button) {
       button.addEventListener("click", function () {
         buttons.forEach(function (btn) {
@@ -74,20 +89,31 @@ document.addEventListener("DOMContentLoaded", function () {
         button.classList.add("active");
         button.setAttribute("aria-pressed", "true");
         var filter = button.getAttribute("data-filter");
+        var shown = 0;
         items.forEach(function (item) {
           var categories = (item.getAttribute("data-category") || "").split(" ");
           var show = filter === "all" || categories.indexOf(filter) !== -1;
           item.classList.toggle("is-hidden", !show);
+          if (show) { shown += 1; }
         });
+        if (status) {
+          status.textContent = filter === "all"
+            ? "Showing all " + shown + " " + noun + "."
+            : "Showing " + shown + " of " + items.length + " " + noun +
+              " in " + button.textContent.trim() + ".";
+        }
       });
     });
   });
 
-  // Join/contact form validation.
+  // Join/contact form validation and email submission.
   var form = document.getElementById("join-form");
   if (!form) { return; }
 
   // Register Interest links can preselect an event through ?event=Name.
+  // This runs once on page load, before the visitor interacts, and it
+  // never overwrites a value that is already present (for example one
+  // restored by the browser or chosen by the visitor).
   var params = new URLSearchParams(window.location.search);
   var selectedEvent = params.get("event");
   var message = document.getElementById("message");
@@ -95,67 +121,97 @@ document.addEventListener("DOMContentLoaded", function () {
   if (selectedEvent && message && !message.value) {
     message.value = "I am interested in: " + selectedEvent;
   }
-  if (selectedEvent && interest) {
+  if (selectedEvent && interest && !interest.value) {
     var lower = selectedEvent.toLowerCase();
     if (lower.indexOf("arduino") !== -1) { interest.value = "arduino"; }
     else if (lower.indexOf("pcb") !== -1) { interest.value = "pcb-design"; }
     else if (lower.indexOf("circuit") !== -1) { interest.value = "electronics"; }
   }
 
+  var fields = [
+    { input: document.getElementById("fullName"), error: document.getElementById("name-error") },
+    { input: document.getElementById("email"), error: document.getElementById("email-error") },
+    { input: document.getElementById("phone"), error: document.getElementById("phone-error") },
+    { input: interest, error: document.getElementById("interest-error") }
+  ];
+  fields.forEach(function (field) {
+    if (!field.input) { return; }
+    var clearError = function () {
+      field.input.removeAttribute("aria-invalid");
+      if (field.error) { field.error.textContent = ""; }
+    };
+    field.input.addEventListener("input", clearError);
+    field.input.addEventListener("change", clearError);
+  });
+
   form.addEventListener("submit", function (event) {
     event.preventDefault();
-    var name = document.getElementById("fullName");
-    var email = document.getElementById("email");
-    var phone = document.getElementById("phone");
-    var nameError = document.getElementById("name-error");
-    var emailError = document.getElementById("email-error");
-    var phoneError = document.getElementById("phone-error");
-    var interestError = document.getElementById("interest-error");
+    var name = fields[0].input;
+    var email = fields[1].input;
+    var phone = fields[2].input;
     var success = document.getElementById("form-success");
-    var submit = form.querySelector("button[type=\"submit\"]");
     var valid = true;
     var firstInvalid = null;
 
-    [nameError, emailError, phoneError, interestError].forEach(function (el) {
-      if (el) { el.textContent = ""; }
+    var setError = function (field, text) {
+      if (field.error) { field.error.textContent = text; }
+      field.input.setAttribute("aria-invalid", "true");
+      valid = false;
+      if (!firstInvalid) { firstInvalid = field.input; }
+    };
+    fields.forEach(function (field) {
+      if (field.error) { field.error.textContent = ""; }
+      if (field.input) { field.input.removeAttribute("aria-invalid"); }
     });
-    success.classList.add("hidden");
     success.textContent = "";
 
     if (!name.value.trim() || name.value.trim().length < 3) {
-      nameError.textContent = "Please enter your full name (at least 3 characters).";
-      valid = false; firstInvalid = name;
+      setError(fields[0], "Please enter your full name (at least 3 characters).");
     }
     var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailPattern.test(email.value.trim())) {
-      emailError.textContent = "Please enter a valid email address, e.g. name@example.com.";
-      valid = false; firstInvalid = firstInvalid || email;
+      setError(fields[1], "Please enter a valid email address, e.g. name@example.com.");
     }
     if (phone && phone.value.trim()) {
       var digits = phone.value.replace(/\D/g, "");
       if (digits.length < 10 || digits.length > 15) {
-        phoneError.textContent = "Please enter a valid phone number, or leave this field empty.";
-        valid = false; firstInvalid = firstInvalid || phone;
+        setError(fields[2], "Please enter a valid phone number, or leave this field empty.");
       }
     }
     if (!interest.value) {
-      interestError.textContent = "Please choose an area of interest.";
-      valid = false; firstInvalid = firstInvalid || interest;
+      setError(fields[3], "Please choose an area of interest.");
     }
     if (!valid) {
       if (firstInvalid) { firstInvalid.focus(); }
       return;
     }
 
-    var originalText = submit.textContent;
-    submit.disabled = true;
-    submit.textContent = "Checking your details...";
-    window.setTimeout(function () {
-      success.textContent = "Thank you, " + name.value.trim() + ". Your details passed validation successfully.";
-      success.classList.remove("hidden");
-      submit.disabled = false;
-      submit.textContent = originalText;
-      form.reset();
-    }, 650);
+    var interestText = interest.options[interest.selectedIndex].text;
+    var yearInput = form.querySelector("input[name=\"year\"]:checked");
+    var topics = [];
+    form.querySelectorAll("input[name=\"topics\"]:checked").forEach(function (box) {
+      topics.push(box.parentNode.textContent.trim());
+    });
+    var lines = [
+      "Full Name: " + name.value.trim(),
+      "Email Address: " + email.value.trim(),
+      "Phone Number: " + (phone.value.trim() || "Not provided"),
+      "Area of Interest: " + interestText,
+      "Year of Study: " + (yearInput ? yearInput.value : "Not provided"),
+      "Interested Activities: " + (topics.length ? topics.join(", ") : "None selected"),
+      "",
+      "Message:",
+      message.value.trim() || "(no message)"
+    ];
+    var subject = "Join / Contact Form - " + name.value.trim();
+    var mailto = "mailto:mwaleedbink@gmail.com" +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(lines.join("\n"));
+
+    success.textContent = "Thank you, " + name.value.trim() +
+      ". Your email app should now open with your details filled in. " +
+      "Please press Send in your email app to complete your submission. " +
+      "Your details stay in the form above if you need to check them.";
+    window.location.href = mailto;
   });
 });
